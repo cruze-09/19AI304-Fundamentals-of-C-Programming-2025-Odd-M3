@@ -28,7 +28,28 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, remainder;
+    long binary = 0, place = 1;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    while (num > 0) {
+        remainder = num % 2;
+        binary = binary + (remainder * place);
+        num = num / 2;
+        place = place * 10;
+    }
+
+    printf("Binary: %ld\n", binary);
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/1JYHlKd91rerX9Oa9Xu6
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +88,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int a[10][10], r, c, i, j, k, min, col, found = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+
+    for (i = 0; i < r; i++) {
+        min = a[i][0];
+        col = 0;
+
+        // Find minimum in row i
+        for (j = 1; j < c; j++) {
+            if (a[i][j] < min) {
+                min = a[i][j];
+                col = j;
+            }
+        }
+
+        // Check if it is maximum in that column
+        for (k = 0; k < r; k++) {
+            if (a[k][col] > min)
+                break;
+        }
+
+        if (k == r) {
+            printf("Saddle point: %d at (%d, %d)\n", min, i + 1, col + 1);
+            found = 1;
+        }
+    }
+
+    if (!found)
+        printf("No saddle point\n");
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/tBDlAVtfaSqvjHq9HcUd
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +166,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    int i, len;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets
+    str[strcspn(str, "\n")] = '\0';
+    len = strlen(str);
+
+    printf("Reversed string: ");
+    for (i = len - 1; i >= 0; i--) {
+        printf("%c", str[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/RvZZW7TiStUxE7EgX3WE
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +224,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    int freq[256] = {0}; // Stores count for every ASCII character
+    int i;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Count frequency of each character
+    for (i = 0; str[i] != '\0' && str[i] != '\n'; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
+
+    // Display character counts
+    printf("\nCharacter Frequencies:\n");
+    for (i = 0; i < 256; i++) {
+        if (freq[i] > 0) {
+            printf("'%c' = %d\n", i, freq[i]);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/KSjdeAMKhx8wjDUvHnqO
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +285,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200], result[200] = "";
+    char *word;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    word = strtok(str, " ");
+    while (word != NULL) {
+        // Check if word is not already in result
+        if (strstr(result, word) == NULL) {
+            strcat(result, word);
+            strcat(result, " ");
+        }
+        word = strtok(NULL, " ");
+    }
+
+    printf("Unique words: %s\n", result);
+    return 0;
+}
+
 # Output:
+https://kommodo.ai/i/AtIiQZ8lNQXm2B2ghquX
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
